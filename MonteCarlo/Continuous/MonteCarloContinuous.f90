@@ -9,10 +9,10 @@ program MCContinuous
 !	       for i = 1,..., N, with N = L / dx. 	
 !
 ! Inputs : L    - upper boundary of the state space
-!	       flag - system type (0 = absorbing/reflecting, 1 = absorbing/absorbing)
-!          K    - number of simulation steps
 !          dx   - spatial step size
 !          dt   - time step size
+!          K    - number of simulation steps
+!	       flag - system type (0 = absorbing/reflecting, 1 = absorbing/absorbing)
 !
 ! 		   Notes: In this example, the drift and diffusion functions and the initial state of the simulation 
 !		   are computed internally for the biased random walk (corresponding to flag = 0).
@@ -21,10 +21,10 @@ program MCContinuous
 !          MTE - mean time to extinction (along with its statistical error)	
 !----------------------------------------------------------------------------------------------------------
 	implicit double precision(a-h,o-z)
+	double precision, parameter :: L = 1.0d0, dx = 1 * 10.0d0**(-3), dt = 1 * 10.0d0**(-4)
 	integer*8, parameter :: K = int8(10)**int8(11) 
 	integer, parameter :: flag = 0
  	integer*8 :: i, cabs 
-	double precision, parameter :: L = 1.0d0, dx = 1 * 10.0d0**(-3), dt = 1 * 10.0d0**(-4)
 	double precision, allocatable :: hist(:) 
  	double precision :: MTE, MTE2, MTE_error
     call cpu_time(t1)

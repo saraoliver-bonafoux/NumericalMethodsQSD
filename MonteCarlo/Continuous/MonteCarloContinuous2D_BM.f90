@@ -26,14 +26,15 @@ program MCContinuous2DBM
 !          dr   - spatial step size for the 1D radial histogram
 !          dt   - time step size
 !          D    - diffusion coefficient
+!          K    - number of simulation steps
 !
 ! Outputs: hist_xy - 2D QSD histogram Q(x, y)
 !          hist_r  - 1D QSD histogram Q(r)
 !          MTE     - mean time to extinction (along with its statistical error)	 
 !----------------------------------------------------------------------------------------------------------
   	implicit double precision(a-h,o-z)
+	double precision, parameter :: Rin = 0.3d0, Rout = 1.2d0, Rext = 1.3d0, h = 5.0d0 * 10.0d0**(-3), dr = 1.0d0 * 10.0d0**(-3), dt = 1 * 10.0d0**(-4), D = 0.5d0
 	integer*8, parameter :: K = int8(10)**int8(11)
-	double precision, parameter :: Rin = 0.3d0, Rout = 1.2d0, Rext = 1.3d0, D = 0.5d0, h = 5.0d0 * 10.0d0**(-3), dr = 1.0d0 * 10.0d0**(-3), dt = 1 * 10.0d0**(-4)
 	double precision, allocatable :: hist_xy(:,:), hist_r(:)
 	integer*8 :: cabs, i 
 	double precision :: MTE, MTE2, MTE_error

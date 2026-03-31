@@ -10,7 +10,7 @@ program IterativeDiscreteSIRS
 ! Inputs : NN - population size
 !		   T  - reproduction ratio
 !          K  - number of iteration steps
-!		   a  - relaxation factor
+!		   s  - relaxation factor
 ! 
 ! 		   Notes: The transition rates and the initial distribution for the algorithm are computed internally 
 !		   as a function of T.  
@@ -19,7 +19,7 @@ program IterativeDiscreteSIRS
 !----------------------------------------------------------------------------------------------------------
 	implicit double precision(a-h,o-z)
 	integer, parameter :: NN = 20, K = 10**3
-	double precision, parameter :: T = 0.6d0, a = 0.1d0
+	double precision, parameter :: T = 0.6d0, s = 0.1d0
 	double precision, dimension(-1:NN, 0:NN+1) :: q, q0, fq0
   	call cpu_time(t1)
   	
@@ -41,7 +41,7 @@ program IterativeDiscreteSIRS
 	do i = 1, K
 		q0 = q
   		call iterSIRS(NN, q0, fq0)
-  		q = a * q0 + (1 - a) * fq0
+  		q = s * q0 + (1 - s) * fq0
 		q = q / sum(q)
 		if (mod(i, 100).eq.0) print '(I8, E20.13)', i, sqrt(sum((q - q0)**2.0d0)) ! Monitoring of the convergence measure
 	end do 

@@ -51,5 +51,10 @@ If you use these numerical methods in your research, please cite:
 > *Numerical methods for quasi-stationary distributions*
 > 
 > Sara Oliver-Bonafoux, Javier Aguilar, Tobias Galla, and Raúl Toral
+>
+> Physical Review E 113, 034122 (2026)
+>
+> https://doi.org/10.1103/8qrl-jnzc
+
 
 

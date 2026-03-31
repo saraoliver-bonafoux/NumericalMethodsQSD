@@ -15,6 +15,7 @@ program MCDiscreteSIRS
 !		   as a function of TT. 
 !     	
 ! Outputs: q - array containing the QSD Q(m, n) for m = 0, 1,..., NN-1 and n = 1, 2,..., NN (some values are 0) 
+!          MTE - mean time to extinction (along with its statistical error)	
 !----------------------------------------------------------------------------------------------------------
 	implicit double precision(a-h,o-z)
 	integer, parameter :: NN = 20

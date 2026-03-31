@@ -20,8 +20,8 @@ program MCDiscrete
 	implicit double precision(a-h,o-z)
 	integer, parameter :: NN = 100
 	integer*8, parameter :: K = int8(10)**int8(11)
-	integer*8 :: i, cabs
 	integer, allocatable :: nabslist(:)
+	integer*8 :: i, cabs
 	double precision, dimension(NN) :: hist, Wp, Wm
 	double precision :: MTE, MTE2, MTE_error
     call cpu_time(t1)
